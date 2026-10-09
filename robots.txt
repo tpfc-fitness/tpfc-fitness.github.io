@@ -1,0 +1,10 @@
+# 根網域的 robots.txt。
+# Google 只讀網域根目錄這一份，/official/robots.txt 會被忽略。
+#
+# 全部允許，不擋任何路徑 —— 尤其不能擋到 /official/，官網的內容都在那裡。
+# Sitemap 指向官網那一份（留在 /official/ 底下，由官網 build 時產生），
+# 這裡只是告訴爬蟲它在哪，不另外維護第二份。
+User-agent: *
+Allow: /
+
+Sitemap: https://tpfc-fitness.github.io/official/sitemap.xml

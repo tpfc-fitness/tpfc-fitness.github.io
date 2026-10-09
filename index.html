@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>頭等倉運動空間 First Class｜民權西路一對一教練</title>
+  <meta name="description" content="民權西路一對一教練｜讓你真正學會訓練，不用一輩子靠教練。頭等倉運動空間位於台北市中山區捷運民權西路站附近，提供一對一私人教練課程。">
+
+  <!--
+    為什麼要有這一頁：
+    Google 搜尋結果的小圖示只看「網域根目錄」的首頁與 favicon，
+    官網放在 /official/ 底下，它的 favicon 不會被採用。
+    所以根目錄要有一個真正的頁面（不是自動跳轉），Google 才會讀這裡的 <link rel="icon">。
+
+    ⚠️ 不要改成 meta refresh 或 JS 自動跳轉：Google 遇到跳轉頁可能直接跟過去、
+       不再採用這一頁的 favicon，等於白做。
+    ⚠️ 不要加 noindex：這一頁沒被索引，favicon 也不會被採用。
+  -->
+
+  <!--
+    favicon 一律用絕對路徑（/ 開頭）：這一頁本來就在根目錄，
+    但這樣寫不會因為以後多了子資料夾的頁面而指錯。
+
+    目前只有 48×48 一種尺寸（從原官網 favicon.ico 原尺寸轉出，沒有縮放）。
+    48 是 Google 要求的最小值，所以搜尋結果可以用；
+    之後有 192×192 以上的正方形 PNG 時，再多加一行 sizes 較大的 icon。
+  -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon.png" sizes="48x48">
+  <!--
+    iOS 加到主畫面用的圖示。iOS 建議 180×180，目前只有 48×48，
+    放上去會被系統放大而偏糊 —— 先有總比 iOS 自己截一張網頁縮圖好，
+    有大圖之後換掉這一行的 href 即可。
+  -->
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <!-- Bing 網站驗證碼，與官網 App.ejs 的同一組，讓根網域也能在 Bing 驗證 -->
+  <meta name="msvalidate.01" content="52D35BF1DD369FDCFFA82173ECC6AB31">
+
+  <!--
+    字體沿用官網的 Noto Sans TC，但用 text= 只下載這一頁實際用到的字。
+    中文字型完整載入要上百 KB，這一頁只有二十幾個字，子集只要幾 KB。
+
+    ⚠️ 改了頁面上的文字，要把新出現的字補進 text= 裡，
+       不然那幾個字會用系統字型顯示，看起來字體不一致。
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;900&display=swap&text=%E9%A0%AD%E7%AD%89%E5%80%89%E6%B0%91%E6%AC%8A%E8%A5%BF%E8%B7%AF%E4%B8%80%E5%B0%8D%E6%95%99%E7%B7%B4%EF%BD%9C%E8%AE%93%E4%BD%A0%E7%9C%9F%E6%AD%A3%E5%AD%B8%E6%9C%83%E8%A8%93%EF%BC%8C%E4%B8%8D%E7%94%A8%E8%BC%A9%E5%AD%90%E9%9D%A0%E5%89%8D%E5%BE%80%E5%AE%98%E7%B6%B2">
+
+  <style>
+    /*
+     * 顏色沿用官網 _common/color.css 的 token，名稱也一樣，
+     * 以後官網改色時可以直接對照著改。
+     * 全部寫在這裡而不是另開 css 檔：整頁只有一個區塊，少一個請求比較快。
+     */
+    :root {
+      --black: #000;
+      --white: #fff;
+      --xc7: #c7c7c7;
+      --xe120: #e12020;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      text-align: center;
+    }
+
+    .brand {
+      font-size: clamp(56px, 14vw, 96px);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+    }
+
+    .tagline {
+      margin-top: 20px;
+      color: var(--xc7);
+      font-size: clamp(15px, 3.6vw, 18px);
+      line-height: 1.9;
+    }
+
+    /*
+     * 換行點：手機上整句放不下時，從「｜」後面斷開，
+     * 而不是讓瀏覽器在句子中間隨便斷。
+     */
+    .tagline span {
+      display: inline-block;
+    }
+
+    /* 按鈕用官網的 --highlight 樣式（實心紅底白字），整頁唯一的行動 */
+    .cta {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 16px 48px;
+      background-color: var(--xe120);
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .cta:hover {
+      opacity: 0.85;
+    }
+
+    .cta:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="brand">頭等倉</h1>
+    <p class="tagline"><span>民權西路一對一教練｜</span><span>讓你真正學會訓練，不用一輩子靠教練</span></p>
+    <a class="cta" href="/official/">前往官網</a>
+  </main>
+</body>
+</html>
