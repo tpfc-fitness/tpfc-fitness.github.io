@@ -34,6 +34,23 @@
   -->
   <link rel="apple-touch-icon" href="/favicon.png">
 
+  <!--
+    網站名稱。Google 搜尋結果上方的「網站名稱」只從網域根目錄的首頁判斷，
+    官網在 /official/ 底下宣告的名稱不會被採用 —— 這一頁沒寫，Google 就退回顯示「GitHub」。
+    WebSite 結構化資料是 Google 判斷網站名稱的第一順位，og:site_name 是備援。
+    name 用最短的「頭等倉」：名稱越短越不會被截斷，也是大家實際叫的名字。
+  -->
+  <meta property="og:site_name" content="頭等倉">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "頭等倉",
+      "alternateName": "頭等倉 First Class",
+      "url": "https://tpfc-fitness.github.io/"
+    }
+  </script>
+
   <!-- Bing 網站驗證碼，與官網 App.ejs 的同一組，讓根網域也能在 Bing 驗證 -->
   <meta name="msvalidate.01" content="52D35BF1DD369FDCFFA82173ECC6AB31">
 
