@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 只指向官網那一份 sitemap（官網 build 時自動產生），網址清單不在這裡維護 -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://tpfc-fitness.github.io/official/sitemap.xml</loc>
+  </sitemap>
+</sitemapindex>
