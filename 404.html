@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>找不到這個頁面｜頭等倉運動空間</title>
+  <!--
+    根網域的 404 頁，取代 GitHub 預設的英文錯誤頁。
+    /official/ 底下打錯網址看到的是官網自己的 404（tpfc.fitness 的 views/notfound）。
+    網址一律用 / 開頭：錯誤網址可能在任何一層資料夾，相對路徑會指錯。
+  -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+
+  <style>
+    /*
+     * 顏色沿用官網 _common/color.css 的 token，名稱也一樣，
+     * 以後官網改色時可以直接對照著改。
+     * 全部寫在這裡而不是另開 css 檔：整頁只有一個區塊，少一個請求比較快。
+     */
+    :root {
+      --black: #000;
+      --white: #fff;
+      --xc7: #c7c7c7;
+      --xe120: #e12020;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      text-align: center;
+    }
+
+    .brand {
+      font-size: clamp(42px, 8vw, 72px);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+    }
+
+    .tagline {
+      margin-top: 20px;
+      color: var(--xc7);
+      font-size: clamp(15px, 3.6vw, 18px);
+      line-height: 1.9;
+    }
+
+    /*
+     * 換行點：手機上整句放不下時，從「｜」後面斷開，
+     * 而不是讓瀏覽器在句子中間隨便斷。
+     */
+    .tagline span {
+      display: inline-block;
+    }
+
+    /* 按鈕用官網的 --highlight 樣式（實心紅底白字），整頁唯一的行動 */
+    .cta {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 16px 48px;
+      background-color: var(--xe120);
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .cta:hover {
+      opacity: 0.85;
+    }
+
+    .cta:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="brand">Oops!</h1>
+    <p class="tagline">頁面搬家囉&gt;&lt;</p>
+    <a class="cta" href="/official/">前往官網</a>
+  </main>
+</body>
+</html>
